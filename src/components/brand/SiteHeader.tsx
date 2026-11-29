@@ -44,8 +44,12 @@ export function SiteFooter() {
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-8 text-[12px] sm:px-8">
         <span>Soenen Strategies® · Jen Soenen, Time Strategist</span>
         <span className="flex flex-wrap gap-4">
-          <a href="mailto:soenenstrategies@gmail.com" className="hover:text-white">soenenstrategies@gmail.com</a>
-          <BookingLink className="hover:text-white">Book a call</BookingLink>
+          {/* min-h-8 keeps these above the 24px tap target the mobile pass set
+              for the rest of the app; as bare inline text they measured 18px. */}
+          <a href="mailto:soenenstrategies@gmail.com" className="inline-flex min-h-8 items-center hover:text-white">
+            soenenstrategies@gmail.com
+          </a>
+          <BookingLink className="inline-flex min-h-8 items-center hover:text-white">Book a call</BookingLink>
         </span>
       </div>
     </footer>

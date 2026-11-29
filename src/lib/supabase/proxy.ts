@@ -14,7 +14,9 @@ import type { Database } from "@/lib/database.types";
 // no session to prove anything with. /reset-password deliberately is NOT:
 // it needs the session the emailed link establishes, and that session is
 // what proves the person owns the mailbox.
-const PUBLIC_PATHS = ["/", "/login", "/signup", "/auth", "/api/cron", "/join", "/forgot-password"];
+// "/quiz" is the lead-in quiz: top of the funnel, so it must answer to someone
+// who has never signed up. It reads and writes nothing.
+const PUBLIC_PATHS = ["/", "/login", "/signup", "/auth", "/api/cron", "/join", "/forgot-password", "/quiz"];
 
 function isPublic(pathname: string) {
   return PUBLIC_PATHS.some(
