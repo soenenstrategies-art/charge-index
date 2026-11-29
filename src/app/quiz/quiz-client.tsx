@@ -294,10 +294,21 @@ export function QuizClient() {
                         : "border-line bg-paper hover:border-navy/25"
                     }`}
                   >
-                    <span className="w-[76px] shrink-0 overflow-hidden sm:w-[92px]">
-                      <AnswerImage src={answer.image} alt="" />
-                    </span>
-                    <span className="min-w-0 flex-1 wrap-anywhere py-4 pr-4 text-[15.5px] leading-[1.5] font-semibold text-navy sm:text-[16.5px]">
+                    {/* No picture, no column. An empty tile beside every
+                        answer reads as a page that failed to load; a plain
+                        text row reads as a page that was designed that way.
+                        Setting `image` in lib/quiz.ts brings the column back
+                        with no other change. */}
+                    {answer.image ? (
+                      <span className="w-[76px] shrink-0 overflow-hidden sm:w-[92px]">
+                        <AnswerImage src={answer.image} alt="" />
+                      </span>
+                    ) : null}
+                    <span
+                      className={`min-w-0 flex-1 wrap-anywhere py-4 pr-4 text-[15.5px] leading-[1.5] font-semibold text-navy sm:text-[16.5px] ${
+                        answer.image ? "" : "pl-4"
+                      }`}
+                    >
                       {answer.text}
                     </span>
                   </button>
