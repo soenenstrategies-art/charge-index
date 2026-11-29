@@ -52,10 +52,10 @@ export type QuizResult = {
   paragraphs: string[];
   image: string | null;
   /**
-   * Stand-in for `image` until Jen's three battery illustrations land: bar
-   * values for the ChargeMeter, shaped like the result. It reads as a
-   * deliberate piece of the brand rather than a hole where a picture goes,
-   * so the page is shippable either way.
+   * Fallback for `image`: bar values for the ChargeMeter, shaped like the
+   * result. Jen's battery illustrations arrived on 2026-11-29 so nothing uses
+   * this now, but it stays as the answer to "what renders if an image is
+   * missing" — a hole where a picture goes is the worse failure.
    */
   meter: number[];
 };
@@ -165,7 +165,7 @@ export const RESULTS: QuizResult[] = [
       "Time keeps slipping away — but here’s the reframe: that’s not a discipline problem; it’s a *data* problem. You’ve just never seen your own pattern.",
       "The free Charge Index™ shows you *exactly where your energy leaks and when you perform best*, so you can finally work with your energy instead of against it. Begin now to gain up to 5–10 hours a week.",
     ],
-    image: null,
+    image: "/quiz/running-on-empty.webp",
     meter: [18, 25, 22, 38, 30, 24, 40, 28, 22, 18, 30, 24, 20, 16, 22],
   },
   {
@@ -177,7 +177,7 @@ export const RESULTS: QuizResult[] = [
       "You’re capable and busy — but running your day on default settings. You push hard, just not always at the right time of day, so good effort quietly leaks away.",
       "Small shifts here are worth hours. The free Charge Index™ maps *where your energy leaks and when you actually peak*, so your calendar starts working for you. Start today to gain 3–6 hours a week.",
     ],
-    image: null,
+    image: "/quiz/power-saving.webp",
     meter: [35, 48, 62, 70, 58, 50, 44, 55, 68, 52, 40, 46, 58, 44, 34],
   },
   {
@@ -190,7 +190,7 @@ export const RESULTS: QuizResult[] = [
       "But here’s what most high performers still miss: even the best leak 2–3 hours every week on low-value work. That’s over 100 hours a year you’re leaving on the table.",
       "The free Charge Index™ shows you exactly where those hours are hiding — so you can buy them back and put them into the work that actually moves the needle.",
     ],
-    image: null,
+    image: "/quiz/fully-charged.webp",
     meter: [52, 70, 88, 100, 96, 84, 70, 62, 72, 86, 94, 80, 66, 54, 44],
   },
 ];

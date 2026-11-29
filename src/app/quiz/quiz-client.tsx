@@ -177,18 +177,26 @@ export function QuizClient() {
                 {result.name}
               </h2>
 
-              <div className="mt-8 overflow-hidden rounded-3xl bg-navy p-6 sm:p-8">
-                {result.image ? (
-                  /* eslint-disable-next-line @next/next/no-img-element -- see AnswerImage */
-                  <img
-                    src={result.image}
-                    alt=""
-                    className="mx-auto block w-full max-w-sm"
-                  />
-                ) : (
+              {/* The illustration is its own rounded tile rather than sitting
+                  inside a navy box. Gemini rendered these on #051635, deeper
+                  than the brand's #132449, so blending one into a navy panel
+                  would show a visible rectangle where the two navies meet. As
+                  a distinct tile the difference reads as deliberate. Shown at
+                  280px from a 444px source, so it holds up past 1.5x. */}
+              {result.image ? (
+                /* eslint-disable-next-line @next/next/no-img-element -- see AnswerImage */
+                <img
+                  src={result.image}
+                  alt=""
+                  width={444}
+                  height={443}
+                  className="mx-auto mt-8 block w-full max-w-[280px] rounded-3xl"
+                />
+              ) : (
+                <div className="mt-8 overflow-hidden rounded-3xl bg-navy p-6 sm:p-8">
                   <ChargeMeter values={result.meter} height={150} gap={6} />
-                )}
-              </div>
+                </div>
+              )}
 
               <div className="mt-8 space-y-4">
                 {result.paragraphs.map((p, i) => (

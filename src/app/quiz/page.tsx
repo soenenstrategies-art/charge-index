@@ -8,6 +8,16 @@ export const metadata: Metadata = {
   title: "How Charged Are You? · Charge Index™",
   description:
     "Not all hours are created equal: some are gold, some quietly slip away. In 60 seconds, see how you’re really using your energy and time.",
+  // Jen's three-battery illustration, so a link posted on her site or shared
+  // in a message previews as the quiz rather than as a bare URL. A static file
+  // in metadata — this does not involve next/og or the image optimizer.
+  openGraph: {
+    title: "How Charged Are You?",
+    description:
+      "Not all hours are created equal. In 60 seconds, see how you’re really using your energy and time.",
+    images: ["/quiz/all-three.webp"],
+    type: "website",
+  },
 };
 
 /**
