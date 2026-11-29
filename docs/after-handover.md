@@ -52,6 +52,31 @@ and change the confirmation template.
 
 ---
 
+## 0b. Move Supabase off the free plan — **now the other beta blocker**
+
+Raised 2026-11-29, the second time the project paused (first: 2026-09-14).
+
+**The keep-alive job did not save it, and that is the point.** It ran every
+three days through November and reported success every time, including the day
+before the pause was found — and it only passes on a real HTTP 200 from the
+database. So the project went from answering queries to paused inside a day,
+for reasons nobody has established. **A green keep-alive is not evidence of
+safety**, and a workaround that can fail without warning is not protection.
+
+**Why this ends a beta.** A paused project leaves the website looking completely
+normal while sign-in silently fails. Worse, every logged hour has a 24-hour
+window: a tester who cannot get in on day 3 does not just lose their evening,
+they lose that data permanently — it cannot be caught up. They would not report
+it; they would assume the app is broken and stop.
+
+Restoring takes about six minutes and loses nothing, but only once someone
+*notices*, and nobody notices on a Sunday.
+
+A paid plan removes pausing entirely, retires the keep-alive job, and unblocks
+item 1 below in the same move.
+
+---
+
 ## 1. Turn on leaked-password protection — **blocked: needs a paid Supabase plan**
 
 **Where:** Supabase → Authentication → Providers → Email, in the password

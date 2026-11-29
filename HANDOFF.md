@@ -74,13 +74,26 @@ Adding `app.soenenstrategies.com` is one CNAME record in Wix's DNS panel. It's a
 signpost, not a move — nothing is copied to Wix, and your website at `www` is
 completely untouched.
 
-**⚠️ If you ever move your website to Squarespace (or anywhere else):** this is
-now a live risk, not a hypothetical one — the `app` record exists at Wix and the
-app depends on it. Moving a site usually means moving the nameservers, and
-**the `app` record will not come with them**. The app's custom address would quietly stop working — the app itself
-keeps running, but `app.soenenstrategies.com` stops resolving. Recreate the same
-CNAME at the new DNS host and it comes straight back. Worth telling whoever does
-the migration, before they do it.
+**The Squarespace move happened on 2026-11-29, and the feared breakage did not.**
+Here is why, because it is the useful part:
+
+Squarespace offers two things that sound alike. **Transferring** a domain moves
+the registration — an ICANN process of about 5–7 days, which takes DNS with it.
+**Connecting** a domain leaves it registered at Wix and simply points it at
+Squarespace with records. Jen connected. So the nameservers never changed, the
+zone stayed at Wix, and **the `app` CNAME was never touched at all**.
+
+Six records were changed in Wix's panel, all of them the website's:
+four `A` records on `@` (Squarespace's, replacing Wix's `185.230.63.x`), the
+`www` CNAME to `ext-cust.squarespace.com`, and one verification CNAME. The `app`
+row sits directly beside `www` in the same section and was deliberately left
+alone. Verified from Vercel before, during and after: `misconfigured: false`
+throughout.
+
+**⚠️ The risk returns only if the registration is ever transferred** away from
+Wix, since that moves DNS too. If that day comes, recreate the `app` CNAME at
+the new host — its value is on Vercel's Domains page, and it has changed format
+once already, so read it there rather than from any document.
 
  Neither Wix nor Squarespace can host this app — website builders serve finished pages, and this one runs code: it signs people in and keeps them signed in, reads and writes a database with per-person access rules, generates calendar files and exports on demand, and runs a scheduled job. The arrangement that works: your site stays exactly where it is and links out to the app on your own subdomain. Visitors see one brand; underneath, the marketing site and the app stay separate, which is also what lets you redesign one without breaking the other.
 
