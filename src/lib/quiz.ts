@@ -28,9 +28,16 @@ export type Answer = {
   /** 3 best, 1 worst. Answers are always listed best-first. */
   points: 3 | 2 | 1;
   /**
-   * File in /public/quiz/answers/. Null until Jen's originals land — the
-   * only copies so far were ~155px editor thumbnails, far too small to use.
-   * The UI renders a neutral placeholder for null rather than a broken image.
+   * File in /public/quiz/answers/, or null for no picture.
+   *
+   * Jen's photographs, split out of the labelled PDF she sent on 2026-11-30 —
+   * eight strips, one per question, three photos each, top to bottom matching
+   * the answer order below. They are ~150x156, which is right for a tile shown
+   * at 76px on a phone and 92px on a desktop, and no larger: there is no image
+   * optimizer in front of them, so what ships is what loads.
+   *
+   * Null is still handled. The UI drops the whole column rather than drawing an
+   * empty box, because an empty box reads as a page that failed to load.
    */
   image: string | null;
 };
@@ -68,72 +75,72 @@ export const QUESTIONS: Question[] = [
     id: "big-project",
     prompt: "A big project lands on your desk. You…",
     answers: [
-      { text: "Break it into steps and calendar them right away.", points: 3, image: null },
-      { text: "Make a rough plan, then figure it out as you go.", points: 2, image: null },
-      { text: "Sit on it, then sprint at the last minute.", points: 1, image: null },
+      { text: "Break it into steps and calendar them right away.", points: 3, image: "/quiz/answers/big-project-1.webp" },
+      { text: "Make a rough plan, then figure it out as you go.", points: 2, image: "/quiz/answers/big-project-2.webp" },
+      { text: "Sit on it, then sprint at the last minute.", points: 1, image: "/quiz/answers/big-project-3.webp" },
     ],
   },
   {
     id: "end-of-day",
     prompt: "Most days end with you feeling…",
     answers: [
-      { text: "On top of it — I did what I set out to do.", points: 3, image: null },
-      { text: "Busy, but unsure what actually moved forward.", points: 2, image: null },
-      { text: "Wondering where the day went.", points: 1, image: null },
+      { text: "On top of it — I did what I set out to do.", points: 3, image: "/quiz/answers/end-of-day-1.webp" },
+      { text: "Busy, but unsure what actually moved forward.", points: 2, image: "/quiz/answers/end-of-day-2.webp" },
+      { text: "Wondering where the day went.", points: 1, image: "/quiz/answers/end-of-day-3.webp" },
     ],
   },
   {
     id: "distraction",
     prompt: "Social media and rabbit holes during work hours?",
     answers: [
-      { text: "Rarely — they have their time and place.", points: 3, image: null },
-      { text: "Now and then — I catch myself and refocus.", points: 2, image: null },
-      { text: "Constantly — and poof, there goes an hour.", points: 1, image: null },
+      { text: "Rarely — they have their time and place.", points: 3, image: "/quiz/answers/distraction-1.webp" },
+      { text: "Now and then — I catch myself and refocus.", points: 2, image: "/quiz/answers/distraction-2.webp" },
+      { text: "Constantly — and poof, there goes an hour.", points: 1, image: "/quiz/answers/distraction-3.webp" },
     ],
   },
   {
     id: "lists",
     prompt: "To-do lists?",
     answers: [
-      { text: "Love them — checking things off is the best.", points: 3, image: null },
-      { text: "I keep one, but don’t always follow it.", points: 2, image: null },
-      { text: "Nope — I keep it all in my head.", points: 1, image: null },
+      { text: "Love them — checking things off is the best.", points: 3, image: "/quiz/answers/lists-1.webp" },
+      { text: "I keep one, but don’t always follow it.", points: 2, image: "/quiz/answers/lists-2.webp" },
+      { text: "Nope — I keep it all in my head.", points: 1, image: "/quiz/answers/lists-3.webp" },
     ],
   },
   {
     id: "priorities",
     prompt: "You decide what to do first by…",
     answers: [
-      { text: "Deadline and importance, on purpose.", points: 3, image: null },
-      { text: "Whatever’s loudest or most urgent that day.", points: 2, image: null },
-      { text: "Whatever I feel like at the moment.", points: 1, image: null },
+      { text: "Deadline and importance, on purpose.", points: 3, image: "/quiz/answers/priorities-1.webp" },
+      { text: "Whatever’s loudest or most urgent that day.", points: 2, image: "/quiz/answers/priorities-2.webp" },
+      { text: "Whatever I feel like at the moment.", points: 1, image: "/quiz/answers/priorities-3.webp" },
     ],
   },
   {
     id: "mid-task",
     prompt: "Mid-task, you tend to…",
     answers: [
-      { text: "Stay locked in until it’s done.", points: 3, image: null },
-      { text: "Drift a little, but pull yourself back.", points: 2, image: null },
-      { text: "Bounce between different tasks and half-finished things.", points: 1, image: null },
+      { text: "Stay locked in until it’s done.", points: 3, image: "/quiz/answers/mid-task-1.webp" },
+      { text: "Drift a little, but pull yourself back.", points: 2, image: "/quiz/answers/mid-task-2.webp" },
+      { text: "Bounce between different tasks and half-finished things.", points: 1, image: "/quiz/answers/mid-task-3.webp" },
     ],
   },
   {
     id: "weekly-goals",
     prompt: "Weekly goals?",
     answers: [
-      { text: "Yes — I set them and usually achieve them.", points: 3, image: null },
-      { text: "I set them, but they don’t all get done.", points: 2, image: null },
-      { text: "Not really — I just see how the week unfolds.", points: 1, image: null },
+      { text: "Yes — I set them and usually achieve them.", points: 3, image: "/quiz/answers/weekly-goals-1.webp" },
+      { text: "I set them, but they don’t all get done.", points: 2, image: "/quiz/answers/weekly-goals-2.webp" },
+      { text: "Not really — I just see how the week unfolds.", points: 1, image: "/quiz/answers/weekly-goals-3.webp" },
     ],
   },
   {
     id: "workspace",
     prompt: "Your workspace is…",
     answers: [
-      { text: "Organized and conducive to focus.", points: 3, image: null },
-      { text: "Fine — a little cluttered but workable.", points: 2, image: null },
-      { text: "Chaotic, honestly a little distracting.", points: 1, image: null },
+      { text: "Organized and conducive to focus.", points: 3, image: "/quiz/answers/workspace-1.webp" },
+      { text: "Fine — a little cluttered but workable.", points: 2, image: "/quiz/answers/workspace-2.webp" },
+      { text: "Chaotic, honestly a little distracting.", points: 1, image: "/quiz/answers/workspace-3.webp" },
     ],
   },
 ];
