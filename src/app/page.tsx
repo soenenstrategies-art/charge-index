@@ -6,6 +6,7 @@ import { BookingLink } from "@/components/brand/BookingLink";
 import { SiteFooter, SiteHeader } from "@/components/brand/SiteHeader";
 import { SCALE } from "@/lib/charge";
 import { createClient } from "@/lib/supabase/server";
+import { probeUser } from "@/lib/supabase/reachable";
 
 
 /* Copy below is Jen's, from Design/Prototypes/Charge Index Landing.dc.html. */
@@ -103,9 +104,9 @@ const external = (href: string) => href.startsWith("http");
 
 export default async function Home() {
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  // probeUser, not getUser: an unreachable Supabase must not take a public
+  // page down. A visitor who cannot be identified sees the signed-out view.
+  const { user } = await probeUser(supabase);
   if (user) {
     const { data: profile } = await supabase.from("profiles").select("role").eq("id", user.id).single();
     redirect(profile?.role === "coach" || profile?.role === "admin" ? "/coach" : "/setup");

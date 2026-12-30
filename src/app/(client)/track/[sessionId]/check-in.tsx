@@ -384,7 +384,7 @@ export function CheckIn({
                 role="alert"
                 className="animate-pop flex items-center justify-between gap-3 rounded-2xl border-[1.5px] border-level-10/30 bg-level-10/10 px-4 py-3 text-[13px] font-bold text-level-10"
               >
-                <span>Some changes haven&rsquo;t saved. Check your connection.</span>
+                <span>Some changes haven&rsquo;t saved yet. They&rsquo;re still here — press Retry, or they&rsquo;ll send themselves when the connection is back.</span>
                 <button type="button" onClick={retry} className="inline-flex min-h-9 items-center px-2 font-extrabold underline">
                   Retry
                 </button>

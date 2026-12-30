@@ -2,15 +2,16 @@ import { redirect } from "next/navigation";
 
 import { AuthShell } from "@/components/brand/AuthShell";
 import { createClient } from "@/lib/supabase/server";
+import { probeUser } from "@/lib/supabase/reachable";
 
 import { ForgotForm } from "./forgot-form";
 
 /** Public, like /login and /signup — someone locked out has no session to show. */
 export default async function ForgotPasswordPage() {
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  // probeUser, not getUser: an unreachable Supabase must not take a public
+  // page down. A visitor who cannot be identified sees the signed-out view.
+  const { user } = await probeUser(supabase);
   // Already signed in? Then nothing is locked, and /reset-password is the
   // place to change a password you still know.
   if (user) redirect("/reset-password");

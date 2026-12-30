@@ -2,14 +2,15 @@ import { redirect } from "next/navigation";
 
 import { AuthShell } from "@/components/brand/AuthShell";
 import { createClient } from "@/lib/supabase/server";
+import { probeUser } from "@/lib/supabase/reachable";
 
 import { SignupForm } from "./signup-form";
 
 export default async function SignupPage({ searchParams }: PageProps<"/signup">) {
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  // probeUser, not getUser: an unreachable Supabase must not take a public
+  // page down. A visitor who cannot be identified sees the signed-out view.
+  const { user } = await probeUser(supabase);
   if (user) redirect("/");
 
   const params = await searchParams;

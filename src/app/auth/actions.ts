@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 
 import { createClient } from "@/lib/supabase/server";
+import { UNAVAILABLE_MESSAGE } from "@/lib/supabase/reachable";
 
 export type AuthState = { error: string } | null;
 
@@ -22,6 +23,13 @@ function captcha(formData: FormData): { captchaToken?: string } {
 /** Supabase's wording for a missing or stale token isn't much use to a person. */
 function authMessage(message: string): string {
   if (/captcha/i.test(message)) return "The bot check didn't go through. Tick it again, or refresh the page.";
+  // An unreachable Supabase surfaces here as a transport error, and its own
+  // wording ("fetch failed", "Load failed") reads to a client as though they
+  // typed something wrong. Say whose problem it actually is. The project
+  // paused four times between September and December 2026, and each time this
+  // was the first thing a returning client met.
+  if (/fetch failed|load failed|network|econnrefused|enotfound|timed? ?out|service unavailable/i.test(message))
+    return UNAVAILABLE_MESSAGE;
   return message;
 }
 

@@ -113,7 +113,7 @@ export function ScheduleEditor({ sessionId, items, canEdit }: Props) {
 
       {status === "error" ? (
         <div role="alert" className="mb-3 flex items-center justify-between gap-3 rounded-2xl border-[1.5px] border-level-10/30 bg-level-10/10 px-4 py-3 text-[13px] font-bold text-level-10 print:hidden">
-          <span>A note hasn&rsquo;t saved. Check your connection.</span>
+          <span>A note hasn&rsquo;t saved yet — press Retry, or it will send itself when the connection is back.</span>
           <button type="button" onClick={retry} className="inline-flex min-h-9 items-center px-2 font-extrabold underline">
             Retry
           </button>

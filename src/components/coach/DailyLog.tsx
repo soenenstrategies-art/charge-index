@@ -89,7 +89,7 @@ export function DailyLog({ sessionId, entries, hours, dayCount }: Props) {
 
       {status === "error" ? (
         <div role="alert" className="mb-3 flex items-center justify-between gap-3 rounded-2xl border-[1.5px] border-level-10/30 bg-level-10/10 px-4 py-3 text-[13px] font-bold text-level-10">
-          <span>A change hasn&rsquo;t saved.</span>
+          <span>A change hasn&rsquo;t saved yet — press Retry.</span>
           <button type="button" onClick={retry} className="inline-flex min-h-9 items-center px-2 font-extrabold underline">
             Retry
           </button>
