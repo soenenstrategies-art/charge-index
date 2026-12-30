@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import { BookingLink } from "@/components/brand/BookingLink";
 import { ChargeMeter } from "@/components/brand/ChargeMeter";
+import { WorkbookOffer } from "@/components/brand/WorkbookOffer";
 import { QUESTIONS, resultFor, scoreOf, splitEmphasis } from "@/lib/quiz";
 
 /** How long a tapped answer stays lit before the next question slides in. */
@@ -221,6 +222,11 @@ export function QuizClient() {
               <p className="mt-5 text-[12.5px] text-muted">
                 Five to seven days of tracking · one tap an hour · no cost
               </p>
+
+              {/* Deliberately quiet, and below the free ask. A quiz taker has a
+                  label, not a pattern, so this is aimed at the person who will
+                  not commit to a week rather than offered as an equal choice. */}
+              <WorkbookOffer variant="secondary" />
             </div>
           </div>
 

@@ -3,6 +3,7 @@ import { notFound, redirect } from "next/navigation";
 
 import { PageBody, PageHero, SectionLabel, Surface } from "@/components/AppShell";
 import { BookingLink } from "@/components/brand/BookingLink";
+import { WorkbookOffer } from "@/components/brand/WorkbookOffer";
 import { loadSessionAnalysis } from "@/lib/session-data";
 import { formatHour } from "@/lib/slots";
 import { canViewPeakPlan, requireViewer } from "@/lib/viewer";
@@ -160,18 +161,22 @@ export default async function CompletePage({
           </div>
 
           <div className="flex flex-col gap-5">
-            {/* Nothing to sell until there's enough data to build a plan from. */}
+            {/* Nothing to sell until there's enough data to build a plan from.
+                The workbook leads: "turn your pattern into a plan" is only true
+                once a pattern exists, and it is the one thing here that can
+                actually be bought today. */}
+            {hasEnoughData ? <WorkbookOffer variant="primary" /> : null}
+
             {hasEnoughData ? (
-              <section className="aurora animate-rise relative overflow-hidden rounded-[26px] p-7 text-white shadow-[0_30px_60px_-28px_rgba(19,36,73,0.75)] [animation-delay:160ms]">
-                <div className="spectrum-animated absolute inset-x-0 top-0 h-1.5" />
-                <div className="mb-3 text-[11px] font-extrabold tracking-[0.18em] text-gold-bright uppercase">Turn it into a plan</div>
+              <section className="animate-rise relative overflow-hidden rounded-[26px] border-[1.5px] border-line bg-paper p-7 [animation-delay:220ms]">
+                <div className="mb-3 text-[11px] font-extrabold tracking-[0.18em] text-gold-deep uppercase">Turn it into a plan</div>
                 <div className="flex items-baseline justify-between gap-3">
-                  <h2 className="font-serif text-[24px] font-semibold">
+                  <h2 className="font-serif text-[24px] font-semibold text-navy">
                     Basic Peak Plan<sup className="text-[11px]">™</sup>
                   </h2>
-                  <div className="font-serif text-[28px] font-semibold text-gold-bright">$49</div>
+                  <div className="font-serif text-[28px] font-semibold text-gold-deep">$49</div>
                 </div>
-                <p className="mt-3 text-[14px] leading-[1.7] text-white/80">
+                <p className="mt-3 text-[14px] leading-[1.7] text-body">
                   Built from your data right now, no call needed. Your full schedule by charge level, your protected peak windows, a calendar file
                   and a one-page PDF.
                 </p>
@@ -189,7 +194,7 @@ export default async function CompletePage({
                       <button type="button" disabled className="inline-flex min-h-12 cursor-not-allowed items-center rounded-2xl bg-gold px-6 text-[14.5px] font-extrabold text-navy-deep opacity-60">
                         Unlock my plan
                       </button>
-                      <span className="text-[12px] font-bold text-white/60">Coming soon</span>
+                      <span className="text-[12px] font-bold text-muted">Coming soon</span>
                     </>
                   )}
                 </div>

@@ -230,6 +230,15 @@ where id = (select id from auth.users where email = '<jen''s email>');
 - **Proved against the live database in a rolled-back transaction**, in both directions: both stuck clients go `false` → `true`, a client with one logged hour goes back to `false` (so the limit still exists), and staff still bypass. 0 stray rows afterwards. **`verify-rls.mjs` was not run** — it cannot run in a cloud session — so the direct SQL proof is the evidence here, as it was for the October unlock migration.
 
 
+**The Peak Plan Workbook (2026-12-30).** Jen's $27 Payhip product, linked from two places. One component, `src/components/brand/WorkbookOffer.tsx`, holds the URL and both weights.
+
+- **Primary, on the client's results screen**, above the $49 card and leading the offer column. Jen's own supporting line — *"Turn your pattern into a plan"* — is only true once a pattern exists, which is why it does not lead the quiz. It is also the only thing on that screen anyone can buy today: the $49 waits on checkout, the $249 on a booking link.
+- **The $49 card stepped down from `aurora` to a plain surface** so the column has one visual lead rather than two competing navy blocks.
+- **Secondary, on the quiz result**, below the free CTA and behind a divider: *"Not ready to track a full week? Start with the workbook."* A quiz taker has a label, not a pattern, so it is aimed at the person who will not commit to a week rather than offered as an equal choice. Verified in a browser that the free CTA renders above it.
+- **Both links carry `rel="noopener noreferrer"`.** Not decoration: the results URL is `/track/<session uuid>/complete`, and without `noreferrer` that id travels to Payhip in the `Referer`. Same call the October security review made for Calendly.
+- **The brand split was settled, not merged:** gold stays in the app, coral stays on the website. Jen first asked to move the app to coral; the app's five charge colours are semantic, and her coral sits almost exactly on `level-10` / `glow-10` (`#c04545` / `#ef6a6a`, "Recharge Needed"), so a coral primary button would read as the same hue as "you are depleted". Gold is the one accent that collides with none of the five.
+
+
 ## Security
 
 **Privilege escalation, found and fixed 2026-09-14** (`supabase/migrations/20260914203306_restrict_profile_updates.sql`). Supabase grants `anon` and `authenticated` write access to every column, leaving RLS as the only gate, and Phase 1's `profiles_update_own` didn't restrict columns. So any signed-up client could `update profiles set role = 'coach'` on their own row — which opened every client's sessions, entries, notes and profiles, plus the coach-only tables — and could set their own `stripe_customer_id`. Proven live with test users before the fix (a test client promoted itself and read another client's "For Jen" note). No real accounts existed, so no data was exposed. Fix: column-level privileges — clients may update `profiles.full_name` and nothing else. Phase 1's verification had tested clients reading each other but never a client changing their own role.
